@@ -17,6 +17,17 @@ const TAGS = {
 };
 const PROJECTS = [
   {
+    title: "4000 Marks",
+    description: "A digital board with one pencil mark for every week you’ve lived.",
+    link: "https://juan4dev.github.io/4000marks/",
+    previewLabel: "Open 4000 Marks",
+    github: "https://github.com/juan4dev/4000marks",
+    image: "/projects/4000-marks.webp",
+    imageWidth: 720,
+    imageHeight: 540,
+    tags: [],
+  },
+  {
     title: "Juan4dev",
     description:
       "Juan's .NET and Angular Portfolio – Full-stack web development projects, code samples, and articles. Visit juan4.dev to explore modern software solutions.",
@@ -30,7 +41,7 @@ const PROJECTS = [
 
 <div class="flex flex-col gap-y-16">
   {
-    PROJECTS.map(({ image, title, description, tags, link, github }) => (
+    PROJECTS.map(({ image, title, description, tags, link, github, previewLabel, imageWidth = 1920, imageHeight = 1440 }) => (
       <article class="flex flex-col space-x-0 space-y-8 group md:flex-row md:space-x-8 md:space-y-0">
         <div class="w-full md:w-1/2">
           <div class="relative flex flex-col items-center col-span-6 row-span-5 gap-8 transition duration-500 ease-in-out transform shadow-xl overflow-clip rounded-xl sm:rounded-xl md:group-hover:-translate-y-1 md:group-hover:shadow-2xl lg:border lg:border-gray-800 lg:hover:border-gray-700 lg:hover:bg-gray-800/50">
@@ -40,8 +51,8 @@ const PROJECTS = [
               class="object-cover object-top w-full h-56 transition duration-500 sm:h-full md:scale-110 md:group-hover:scale-105"
               loading="lazy"
               src={image}
-              width="1920"
-              height="1440"
+              width={imageWidth}
+              height={imageHeight}
             />
           </div>
         </div>
@@ -51,18 +62,20 @@ const PROJECTS = [
             {title}
           </h3>
           <div class="flex flex-wrap mt-2">
-            <ul class="flex flex-wrap mb-2 gap-x-2 justify-center">
-              {tags.map((tag) => (
-                <li class="mb-2">
-                  <span
-                    class={`flex gap-x-2 rounded-full text-xs ${tag.class} py-1 px-2 `}
-                  >
-                    <tag.icon class="size-4" />
-                    {tag.name}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            {tags.length > 0 && (
+              <ul class="flex flex-wrap mb-2 gap-x-2 justify-center">
+                {tags.map((tag) => (
+                  <li class="mb-2">
+                    <span
+                      class={`flex gap-x-2 rounded-full text-xs ${tag.class} py-1 px-2 `}
+                    >
+                      <tag.icon class="size-4" />
+                      {tag.name}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
 
             <div class="mt-2 text-gray-700 dark:text-gray-400">
               {description}
@@ -77,7 +90,7 @@ const PROJECTS = [
               {link && (
                 <LinkButton href={link}>
                   <Link class="size-4" />
-                  Preview
+                  {previewLabel ?? "Preview"}
                 </LinkButton>
               )}
             </footer>
