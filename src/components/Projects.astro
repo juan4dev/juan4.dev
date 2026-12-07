@@ -3,7 +3,12 @@ import { GitHub, AstroIcon, Tailwind, Link } from "@/components/icons";
 import { Image } from 'astro:assets';
 import { LinkButton } from "@/components";
 
+const neutralTag =
+  "border border-gray-200 bg-gray-100 text-gray-800 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100";
+
 const TAGS = {
+  TYPESCRIPT: { name: "TypeScript", class: neutralTag },
+  PWA: { name: "PWA", class: neutralTag },
   ASTRO: {
     name: "Astro",
     class: "bg-white text-black border border-black",
@@ -25,7 +30,7 @@ const PROJECTS = [
     image: "/projects/4000-marks.webp",
     imageWidth: 720,
     imageHeight: 540,
-    tags: [],
+    tags: [TAGS.TYPESCRIPT, TAGS.PWA],
   },
   {
     title: "Juan4dev",
@@ -69,7 +74,7 @@ const PROJECTS = [
                     <span
                       class={`flex gap-x-2 rounded-full text-xs ${tag.class} py-1 px-2 `}
                     >
-                      <tag.icon class="size-4" />
+                      {"icon" in tag && <tag.icon class="size-4" aria-hidden="true" />}
                       {tag.name}
                     </span>
                   </li>
