@@ -24,14 +24,8 @@ const { description, title } = Astro.props;
     <title>{title}</title>
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="canonical" href="https://juan4.dev/" />
-    <meta
-      property="og:title"
-      content="Juan4dev - Fullstack Developer | .NET & Angular Expert"
-    />
-    <meta
-      property="og:description"
-      content="Juan4dev is a Fullstack Developer specializing in .NET and Angular. Explore his projects, tips on clean code, and best practices."
-    />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:url" content="https://juan4.dev" />
     <meta property="og:type" content="website" />
 

@@ -1,23 +1,13 @@
----
-import ExperienceItem from "./ExperienceItem.astro";
-const EXPERIENCE = [
-  {
-    date: "Currently...",
-    title: "Full Stack Angular .NET Developer",
-    company: "Bilbomatica",
-    description: `
-      Developing and maintaining web applications with Angular and .NET, focusing on RESTful APIs, clean code principles, and efficient CI/CD processes using Azure DevOps and GitLab. Experienced in SQL Server. Contributing to multiple projects for the European Union.
-    `,
-  },
-];
----
-
-<ol class="relative mt-16">
-  {
-    EXPERIENCE.map((experience) => (
-      <li class="">
-        <ExperienceItem {...experience} />
-      </li>
-    ))
-  }
-</ol>
+<article class="max-w-2xl">
+  <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100">
+    Full-stack developer at Altia
+  </h3>
+  <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
+    Previously at Bilbomática
+  </p>
+  <p class="mt-4 text-gray-700 dark:text-gray-300">
+    I build and maintain Angular applications and .NET REST APIs backed by SQL
+    Server for European Union projects. I also contribute to CI/CD with Azure
+    DevOps and GitLab.
+  </p>
+</article>
