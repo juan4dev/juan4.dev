@@ -20,7 +20,7 @@ const navItems = [
     url: "/#projects",
   },
   {
-    title: "About me",
+    title: "About",
     label: "about-me",
     url: "/#about-me",
   },
@@ -33,15 +33,16 @@ const navItems = [
 ---
 
 <header
-  class="fixed top-0 z-10 flex items-center justify-center w-full mx-auto mt-2"
+  class="fixed inset-x-0 top-2 z-10 flex justify-center px-2"
 >
   <nav
-    class="flex px-3 text-sm font-medium rounded-full text-gray-600 dark:text-gray-200 justify-center items-center"
+    aria-label="Main navigation"
+    class="flex flex-wrap items-center justify-center rounded-full border border-gray-200 bg-white px-1 text-sm font-medium text-gray-700 shadow-sm dark:border-gray-700 dark:bg-gray-950 dark:text-gray-200 sm:px-3"
   >
     {
       navItems.map((link) => (
         <a
-          class="relative block px-2 py-2 transition hover:text-blue-500"
+          class="flex min-h-11 items-center whitespace-nowrap px-0.5 hover:text-blue-700 dark:hover:text-blue-300 min-[360px]:px-1.5 sm:px-2"
           aria-label={link.label}
           href={link.url}
         >
@@ -59,16 +60,16 @@ const navItems = [
     const sections = document.querySelectorAll("section");
     const navItems = document.querySelectorAll("header nav a");
 
-    const callback = (entries: any[]) => {
+    const callback = (entries: IntersectionObserverEntry[]) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           navItems.forEach((item) => {
             const icon = item.querySelector("svg path");
             if (item.getAttribute("aria-label") == entry.target.id) {
-              item.classList.add("text-blue-500");
-              if (icon) icon.setAttribute("class", "fill-current text-blue-500");
+              item.classList.add("text-blue-700", "dark:text-blue-300");
+              if (icon) icon.setAttribute("class", "fill-current text-blue-700 dark:text-blue-300");
             } else {
-              item.classList.remove("text-blue-500");
+              item.classList.remove("text-blue-700", "dark:text-blue-300");
               if (icon) icon.setAttribute("class", "fill-current text-gray-600 dark:text-white");
             }
           });
@@ -98,50 +99,3 @@ const navItems = [
     };
   });
 </script>
-
-<style>
-  header nav {
-    animation: nav-shadow 1s linear both;
-    animation-timeline: scroll();
-    animation-range: 0 100px;
-    will-change: background-color, box-shadow, backdrop-filter, border-color;
-  }
-
-  @keyframes nav-shadow {
-    from {
-      background-color: rgba(255, 255, 255, 0);
-      box-shadow: 0 0 #0000;
-      backdrop-filter: blur(0);
-      border-bottom-color: transparent;
-    }
-    to {
-      background-color: rgba(255, 255, 255, 0.6);
-      box-shadow:
-        0 10px 15px rgba(0, 0, 0, 0.1),
-        0 4px 6px rgba(0, 0, 0, 0.05);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-  }
-
-  .dark header nav {
-    animation-name: nav-shadow-dark;
-  }
-
-  @keyframes nav-shadow-dark {
-    from {
-      background-color: rgba(31, 41, 55, 0);
-      box-shadow: 0 0 #0000;
-      backdrop-filter: blur(0);
-      border-bottom-color: transparent;
-    }
-    to {
-      background-color: rgba(17, 24, 39, 0.6);
-      box-shadow:
-        0 10px 15px rgba(0, 0, 0, 0.4),
-        0 4px 6px rgba(0, 0, 0, 0.25);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-  }
-</style>
