@@ -11,7 +11,10 @@ test('home loads its assets and the project navigation works', async ({ page, ba
 
   const response = await page.goto('/');
   expect(response.status()).toBe(200);
-  await expect(page.locator('main h1')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Juan Lopez', level: 1 })).toBeVisible();
+  await page.getByRole('link', { name: 'See my experience' }).click();
+  await expect(page).toHaveURL(/#experience$/);
+  await expect(page.getByRole('heading', { name: 'Full-stack developer at Altia' })).toBeInViewport();
   await page.locator('header a[href="/#projects"]').click();
   await expect(page).toHaveURL(/#projects$/);
   const marks = page.locator('#projects article').filter({
