@@ -14,7 +14,14 @@ test('home loads its assets and the project navigation works', async ({ page, ba
   await expect(page.locator('main h1')).toBeVisible();
   await page.locator('header a[href="/#projects"]').click();
   await expect(page).toHaveURL(/#projects$/);
-  const projectImage = page.locator('#projects img').first();
+  const marks = page.locator('#projects article').filter({
+    has: page.getByRole('heading', { name: '4000 Marks', exact: true }),
+  });
+  await expect(marks.getByRole('link', { name: 'Open 4000 Marks' })).toHaveAttribute(
+    'href',
+    'https://juan4dev.github.io/4000marks/',
+  );
+  const projectImage = marks.getByRole('img', { name: '4000 Marks' });
   await expect(projectImage).toBeInViewport();
   await expect.poll(() => projectImage.evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
   expect(failures).toEqual([]);
