@@ -7,4 +7,14 @@
 * Instagram 📸 : https://www.instagram.com/juan4dev/
 * Github 🐙: https://github.com/juan4dev
 
+## Development
 
+```sh
+nvm use
+npm ci
+npm run dev
+```
+
+Run `npm run build` to check types and build the site. To run the mobile smoke test locally, install Chromium with `npx playwright install chromium`, then run `npm run test:smoke`.
+
+Merges to `main` deploy to GitHub Pages. To roll back a bad change, revert its commit in a pull request and merge it after the checks pass. See [maintenance notes](docs/maintenance.md) for dependency updates.

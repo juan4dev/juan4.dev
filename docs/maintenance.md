@@ -9,11 +9,10 @@ does not check out PR code. It waits for both required checks (`build` and
 `dependency-review`), merges the expected commit using squash, then explicitly
 starts the Pages deployment. Minor and major updates need manual review.
 
-The `build` check runs `npm ci`, `astro check`, the production build and Chromium
-smoke tests. The smoke tests check local assets, project navigation, keyboard
-theme selection and persistence. The deployment runs the same tests against the
-published URL. A failed post-deploy test flags the deployment workflow; it does
-not roll back automatically.
+The `build` check runs `npm ci`, `astro check`, the production build and one Chromium smoke test for
+the mobile navigation. After deployment, HTTP checks verify the published home
+page, linked CSS, and sitemap without installing a browser. A failed check flags
+the deployment workflow; it does not roll back automatically.
 
 ## Repository setting
 
@@ -43,17 +42,12 @@ peer dependency. PR #105 should be revisited when upstream supports TypeScript 7
 Actions are pinned to release commit SHAs with version comments so Dependabot
 can propose and validate future changes instead of silently following a major tag.
 
-For local verification (Node 24):
+For local verification (Node version in `.nvmrc`):
 
 ```sh
+nvm use
 npm ci
 npm run build
 npx playwright install chromium
 npm run test:smoke
-```
-
-The same smoke tests can target an existing deployment:
-
-```sh
-SMOKE_BASE_URL=https://juan4.dev npm run test:smoke
 ```
