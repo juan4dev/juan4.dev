@@ -1,5 +1,5 @@
 ---
-import { GitHub, AstroIcon, Tailwind, Link } from "@/components/icons";
+import { GitHub, Link } from "@/components/icons";
 import { Image } from 'astro:assets';
 import { LinkButton } from "@/components";
 
@@ -9,16 +9,6 @@ const neutralTag =
 const TAGS = {
   TYPESCRIPT: { name: "TypeScript", class: neutralTag },
   PWA: { name: "PWA", class: neutralTag },
-  ASTRO: {
-    name: "Astro",
-    class: "bg-white text-black border border-black",
-    icon: AstroIcon,
-  },
-  TAILWIND: {
-    name: "Tailwind CSS",
-    class: "bg-[#003159] text-white",
-    icon: Tailwind,
-  },
 };
 const PROJECTS = [
   {
@@ -32,21 +22,12 @@ const PROJECTS = [
     imageHeight: 540,
     tags: [TAGS.TYPESCRIPT, TAGS.PWA],
   },
-  {
-    title: "Juan4dev",
-    description:
-      "Juan's .NET and Angular Portfolio – Full-stack web development projects, code samples, and articles. Visit juan4.dev to explore modern software solutions.",
-    link: "https://juan4.dev",
-    github: "https://github.com/juan4dev/juan4.dev",
-    image: "/projects/juan4dev_project.webp",
-    tags: [TAGS.ASTRO, TAGS.TAILWIND],
-  },
 ];
 ---
 
 <div class="flex flex-col gap-y-16">
   {
-    PROJECTS.map(({ image, title, description, tags, link, github, previewLabel, imageWidth = 1920, imageHeight = 1440 }) => (
+    PROJECTS.map(({ image, title, description, tags, link, github, previewLabel, imageWidth, imageHeight }) => (
       <article class="flex flex-col space-x-0 space-y-8 group md:flex-row md:space-x-8 md:space-y-0">
         <div class="w-full md:w-1/2">
           <div class="relative flex flex-col items-center col-span-6 row-span-5 gap-8 transition duration-500 ease-in-out transform shadow-xl overflow-clip rounded-xl sm:rounded-xl md:group-hover:-translate-y-1 md:group-hover:shadow-2xl lg:border lg:border-gray-800 lg:hover:border-gray-700 lg:hover:bg-gray-800/50">
@@ -74,7 +55,6 @@ const PROJECTS = [
                     <span
                       class={`flex gap-x-2 rounded-full text-xs ${tag.class} py-1 px-2 `}
                     >
-                      {"icon" in tag && <tag.icon class="size-4" aria-hidden="true" />}
                       {tag.name}
                     </span>
                   </li>
@@ -95,7 +75,7 @@ const PROJECTS = [
               {link && (
                 <LinkButton href={link}>
                   <Link class="size-4" />
-                  {previewLabel ?? "Preview"}
+                  {previewLabel}
                 </LinkButton>
               )}
             </footer>
