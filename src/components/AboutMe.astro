@@ -1,6 +1,6 @@
 ---
-const personalImageAlt = "Juan Lopez";
-import { Image } from 'astro:assets';
+import { Image } from "astro:assets";
+import portrait from "@/assets/about-portrait.webp";
 ---
 
 <article
@@ -23,11 +23,12 @@ import { Image } from 'astro:assets';
   </div>
 
   <Image
-    width="200"
-    height="200"
-    src={"/me.webp"}
-    alt={personalImageAlt}
-    class="order-1 object-cover w-64 h-full p-1 md:order-2 rotate-3 lg:p-2 lg:w-64 aspect-auto rounded-2xl bg-black/20 dark:bg-yellow-500/5"
-    style="object-position: 50% 50%"
+    src={portrait}
+    alt="Juan Lopez"
+    width={256}
+    widths={[256, 512]}
+    sizes="256px"
+    format="webp"
+    class="order-1 h-auto w-64 rounded-2xl bg-black/20 p-1 rotate-3 md:order-2 lg:p-2 dark:bg-yellow-500/5"
   />
 </article>

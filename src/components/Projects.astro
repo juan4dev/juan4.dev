@@ -1,6 +1,7 @@
 ---
 import { GitHub, Link } from "@/components/icons";
-import { Image } from 'astro:assets';
+import { Image } from "astro:assets";
+import marksPreview from "@/assets/projects/4000-marks.webp";
 import { LinkButton } from "@/components";
 
 const neutralTag =
@@ -17,9 +18,9 @@ const PROJECTS = [
     link: "https://juan4dev.github.io/4000marks/",
     previewLabel: "Open 4000 Marks",
     github: "https://github.com/juan4dev/4000marks",
-    image: "/projects/4000-marks.webp",
-    imageWidth: 720,
-    imageHeight: 540,
+    image: marksPreview,
+    imageAlt: "A grid of weeks marked in pencil",
+    imagePriority: true,
     tags: [TAGS.TYPESCRIPT, TAGS.PWA],
   },
 ];
@@ -27,18 +28,19 @@ const PROJECTS = [
 
 <div class="flex flex-col gap-y-16">
   {
-    PROJECTS.map(({ image, title, description, tags, link, github, previewLabel, imageWidth, imageHeight }) => (
-      <article class="flex flex-col space-x-0 space-y-8 group md:flex-row md:space-x-8 md:space-y-0">
+    PROJECTS.map(({ image, imageAlt, imagePriority, title, description, tags, link, github, previewLabel }) => (
+      <article class="flex flex-col space-x-0 space-y-8 md:flex-row md:space-x-8 md:space-y-0">
         <div class="w-full md:w-1/2">
-          <div class="relative flex flex-col items-center col-span-6 row-span-5 gap-8 transition duration-500 ease-in-out transform shadow-xl overflow-clip rounded-xl sm:rounded-xl md:group-hover:-translate-y-1 md:group-hover:shadow-2xl lg:border lg:border-gray-800 lg:hover:border-gray-700 lg:hover:bg-gray-800/50">
+          <div class="aspect-[4/3] overflow-hidden rounded-xl border border-gray-200 shadow-xl dark:border-gray-800">
             <Image
-              alt={title}
-              title={title}
-              class="object-cover object-top w-full h-56 transition duration-500 sm:h-full md:scale-110 md:group-hover:scale-105"
-              loading="lazy"
               src={image}
-              width={imageWidth}
-              height={imageHeight}
+              alt={imageAlt}
+              class="block h-full w-full object-contain"
+              width={720}
+              widths={[384, 480, 720]}
+              sizes="(min-width: 1024px) 432px, (min-width: 768px) 320px, (min-width: 704px) 672px, calc(100vw - 2rem)"
+              format="webp"
+              priority={imagePriority}
             />
           </div>
         </div>
