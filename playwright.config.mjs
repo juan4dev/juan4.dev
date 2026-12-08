@@ -7,10 +7,10 @@ export default defineConfig({
   workers: 1,
   use: {
     browserName: 'chromium',
-    baseURL: process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4321',
+    baseURL: 'http://127.0.0.1:4321',
     trace: 'retain-on-failure',
   },
-  webServer: process.env.SMOKE_BASE_URL ? undefined : {
+  webServer: {
     command: 'npm run preview -- --host 127.0.0.1 --port 4321',
     url: 'http://127.0.0.1:4321',
     reuseExistingServer: false,
