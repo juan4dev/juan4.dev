@@ -4,8 +4,11 @@ Dependabot checks npm packages on Mondays at 09:00 and GitHub Actions at 09:15,
 Europe/Madrid. npm patches are grouped; minor Astro and Tailwind updates have
 separate groups. Major updates remain individual pull requests.
 
-Only the configured `npm-patches` and `actions-patches` Dependabot groups are
-merged automatically. After a successful PR check, the merge workflow verifies
+Only the configured Dependabot patch groups are merged automatically, including
+`npm-security-patches` and `actions-security-patches`. The branch name template
+preserves the group name so the workflow can distinguish patch-only security
+updates from other security fixes. For GitHub to open security update PRs,
+Dependabot alerts and security updates must be enabled in repository settings. After a successful PR check, the merge workflow verifies
 the same-repository Dependabot PR and signed head commit. It never checks out PR
 code. It requires both `build` and `dependency-review` before squash-merging the
 exact head and starting the Pages deployment. Minor and major updates still

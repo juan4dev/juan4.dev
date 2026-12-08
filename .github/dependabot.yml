@@ -2,6 +2,8 @@ version: 2
 updates:
   - package-ecosystem: npm
     directory: /
+    pull-request-branch-name:
+      template: "{prefix}/{package_manager}/{name}"
     schedule:
       interval: weekly
       day: monday
@@ -9,6 +11,10 @@ updates:
       timezone: Europe/Madrid
     open-pull-requests-limit: 10
     groups:
+      npm-security-patches:
+        applies-to: security-updates
+        patterns: ["*"]
+        update-types: [patch]
       npm-patches:
         patterns: ["*"]
         update-types: [patch]
@@ -25,12 +31,18 @@ updates:
 
   - package-ecosystem: github-actions
     directory: /
+    pull-request-branch-name:
+      template: "{prefix}/{package_manager}/{name}"
     schedule:
       interval: weekly
       day: monday
       time: "09:15"
       timezone: Europe/Madrid
     groups:
+      actions-security-patches:
+        applies-to: security-updates
+        patterns: ["*"]
+        update-types: [patch]
       actions-patches:
         patterns: ["*"]
         update-types: [patch]

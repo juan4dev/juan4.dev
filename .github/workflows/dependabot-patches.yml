@@ -20,7 +20,9 @@ jobs:
       github.event.workflow_run.actor.login == 'dependabot[bot]' &&
       github.event.workflow_run.head_repository.full_name == github.repository &&
       (startsWith(github.event.workflow_run.head_branch, 'dependabot/npm_and_yarn/npm-patches-') ||
-       startsWith(github.event.workflow_run.head_branch, 'dependabot/github_actions/actions-patches-'))
+       startsWith(github.event.workflow_run.head_branch, 'dependabot/npm_and_yarn/npm-security-patches-') ||
+       startsWith(github.event.workflow_run.head_branch, 'dependabot/github_actions/actions-patches-') ||
+       startsWith(github.event.workflow_run.head_branch, 'dependabot/github_actions/actions-security-patches-'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -40,6 +42,7 @@ jobs:
           set -euo pipefail
 
           [[ "$PR_NUMBER" =~ ^[0-9]+$ && "$EXPECTED_HEAD" =~ ^[0-9a-f]{40}$ ]] || exit 0
+          [[ "$EXPECTED_BRANCH" =~ ^dependabot/(npm_and_yarn/npm|github_actions/actions)(-security)?-patches-[0-9a-f]{10}$ ]] || exit 0
           pr=$(gh api "repos/$GH_REPO/pulls/$PR_NUMBER")
           if ! jq -e --arg head "$EXPECTED_HEAD" --arg branch "$EXPECTED_BRANCH" --arg repo "$GH_REPO" '
             .state == "open" and (.draft | not) and .user.login == "dependabot[bot]" and
