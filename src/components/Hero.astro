@@ -1,37 +1,26 @@
 ---
-import Badge from "@/components/Badge.astro";
+import GitHub from "@/components/icons/GitHub.astro";
 import LinkedInIcon from "@/components/icons/LinkedIn.astro";
-import GitHub from "./icons/GitHub.astro";
 import SocialPill from "@/components/SocialPill.astro";
 ---
 
 <div class="max-w-xl">
-  <div class="flex gap-4 mb-4">
+  <div class="flex items-center gap-4">
     <img
-      class="rounded-full shadow-lg w-20 h-24"
+      class="size-14 shrink-0 rounded-full object-cover sm:size-16"
       src="/j4d_photo.webp"
-      alt="juan4dev profile"
+      alt=""
+      width="56"
+      height="56"
     />
-    <a
-      href="https://linkedin.com/in/juan4dev"
-      target="_blank"
-      rel="noopener"
-      class="flex items-center transition md:justify-center md:hover:scale-105"
-    >
-      <Badge>💻🍚🥑</Badge>
-    </a>
+    <h1 class="text-3xl font-bold tracking-tight text-gray-800 sm:text-5xl dark:text-white">
+      Juan Lopez
+    </h1>
   </div>
-  <h1
-    class="text-4xl font-bold tracking-tight text-gray-800 sm:text-5xl dark:text-white"
-  >
-    Juan Lopez
-  </h1>
-  <p
-    class="mt-4 text-xl text-gray-800 dark:text-gray-300"
-  >
+  <p class="mt-4 text-xl text-gray-800 dark:text-gray-300">
     Full-stack developer <span aria-hidden="true">·</span> .NET &amp; Angular
   </p>
-  <nav class="flex flex-wrap gap-4 mt-8">
+  <nav aria-label="Social profiles" class="mt-5 flex flex-wrap gap-3">
     <SocialPill href="https://github.com/juan4dev">
       <GitHub class="size-4" />
       GitHub
@@ -41,10 +30,4 @@ import SocialPill from "@/components/SocialPill.astro";
       LinkedIn
     </SocialPill>
   </nav>
-  <a
-    href="#experience"
-    class="mt-8 inline-flex items-center gap-2 rounded-sm font-medium text-blue-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500 dark:text-blue-300"
-  >
-    See my experience <span aria-hidden="true">↓</span>
-  </a>
 </div>
