@@ -8,7 +8,6 @@ const THEMES = ["Light", "Dark", "System"]
 
 <div class="relative ml-1 mr-1">
   <button
-    transition:persist
     id="theme-toggle-btn"
     type="button"
     aria-controls="themes-menu"
@@ -27,7 +26,6 @@ const THEMES = ["Light", "Dark", "System"]
     />
   </button>
   <div
-    transition:persist
     id="themes-menu"
     role="group"
     aria-label="Color theme"
@@ -101,8 +99,6 @@ const THEMES = ["Light", "Dark", "System"]
     }
 
     updateTheme()
-    if (toggle.dataset.initialized) return
-    toggle.dataset.initialized = "true"
 
     toggle.addEventListener("click", () => {
       menu.hidden = !menu.hidden
@@ -123,9 +119,5 @@ const THEMES = ["Light", "Dark", "System"]
       if (event.key === "Escape" && !menu.hidden) closeMenu(true)
     })
     matchMedia.addEventListener("change", updateTheme)
-    document.addEventListener("astro:after-swap", () => {
-      updateTheme()
-      closeMenu()
-    })
   })()
 </script>

@@ -56,46 +56,33 @@ const navItems = [
 </header>
 
 <script>
-  document.addEventListener("astro:page-load", () => {
-    const sections = document.querySelectorAll("section");
-    const navItems = document.querySelectorAll("header nav a");
+  const links = document.querySelectorAll<HTMLAnchorElement>("header nav a");
+  const sections = document.querySelectorAll("main section[id]");
 
-    const callback = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          navItems.forEach((item) => {
-            const icon = item.querySelector("svg path");
-            if (item.getAttribute("aria-label") == entry.target.id) {
-              item.classList.add("text-blue-700", "dark:text-blue-300");
-              if (icon) icon.setAttribute("class", "fill-current text-blue-700 dark:text-blue-300");
-            } else {
-              item.classList.remove("text-blue-700", "dark:text-blue-300");
-              if (icon) icon.setAttribute("class", "fill-current text-gray-600 dark:text-white");
-            }
-          });
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+
+      for (const link of links) {
+        const isCurrent = link.hash === `#${entry.target.id}`;
+        link.classList.toggle("text-blue-700", isCurrent);
+        link.classList.toggle("dark:text-blue-300", isCurrent);
+
+        if (isCurrent) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+
+        const icon = link.querySelector("svg path");
+        if (icon) {
+          icon.setAttribute(
+            "class",
+            isCurrent
+              ? "fill-current text-blue-700 dark:text-blue-300"
+              : "fill-current text-gray-600 dark:text-white",
+          );
         }
-      });
-    };
-
-    const observer = new IntersectionObserver(callback, {
-      root: null,
-      rootMargin: "0px",
-      threshold: 0.3,
-    });
-
-    sections.forEach((section) => {
-      observer.observe(section);
-    });
-
-    // Cleanup function
-    document.onvisibilitychange = () => {
-      if (document.visibilityState === "hidden") {
-        observer.disconnect();
-      } else {
-        sections.forEach((section) => {
-          observer.observe(section);
-        });
       }
-    };
-  });
+    }
+  }, { threshold: 0.3 });
+
+  sections.forEach((section) => observer.observe(section));
 </script>
