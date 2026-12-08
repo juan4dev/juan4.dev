@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import profilePhoto from "@/assets/profile.webp";
 import GitHub from "@/components/icons/GitHub.astro";
 import LinkedInIcon from "@/components/icons/LinkedIn.astro";
 import SocialPill from "@/components/SocialPill.astro";
@@ -6,12 +8,17 @@ import SocialPill from "@/components/SocialPill.astro";
 
 <div class="max-w-xl">
   <div class="flex items-center gap-4">
-    <img
-      class="size-14 shrink-0 rounded-full object-cover sm:size-16"
-      src="/j4d_photo.webp"
+    <Image
+      src={profilePhoto}
       alt=""
-      width="56"
-      height="56"
+      class="size-14 shrink-0 rounded-full object-cover sm:size-16"
+      width={64}
+      height={64}
+      fit="cover"
+      widths={[64, 128]}
+      sizes="(min-width: 640px) 64px, 56px"
+      format="webp"
+      loading="eager"
     />
     <h1 class="text-3xl font-bold tracking-tight text-gray-800 sm:text-5xl dark:text-white">
       Juan Lopez
