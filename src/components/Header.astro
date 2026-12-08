@@ -56,46 +56,49 @@ const navItems = [
 </header>
 
 <script>
-  document.addEventListener("astro:page-load", () => {
-    const sections = document.querySelectorAll("section");
-    const navItems = document.querySelectorAll("header nav a");
+  const links = document.querySelectorAll<HTMLAnchorElement>("header nav a");
+  const sections = Array.from(document.querySelectorAll<HTMLElement>("main section[id]"));
+  let currentId = "";
 
-    const callback = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          navItems.forEach((item) => {
-            const icon = item.querySelector("svg path");
-            if (item.getAttribute("aria-label") == entry.target.id) {
-              item.classList.add("text-blue-700", "dark:text-blue-300");
-              if (icon) icon.setAttribute("class", "fill-current text-blue-700 dark:text-blue-300");
-            } else {
-              item.classList.remove("text-blue-700", "dark:text-blue-300");
-              if (icon) icon.setAttribute("class", "fill-current text-gray-600 dark:text-white");
-            }
-          });
-        }
-      });
-    };
+  function updateActiveSection() {
+    // Match the sections' anchor offset, with room for rounding.
+    let active = sections[0];
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= 88) active = section;
+    }
 
-    const observer = new IntersectionObserver(callback, {
-      root: null,
-      rootMargin: "0px",
-      threshold: 0.3,
-    });
+    const last = sections.at(-1);
+    const atBottom = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight;
+    if (last && atBottom && last.getBoundingClientRect().top < window.innerHeight &&
+        (window.location.hash === `#${last.id}` || (active && active.getBoundingClientRect().top < 72))) {
+      active = last;
+    }
 
-    sections.forEach((section) => {
-      observer.observe(section);
-    });
+    if (!active || active.id === currentId) return;
+    currentId = active.id;
 
-    // Cleanup function
-    document.onvisibilitychange = () => {
-      if (document.visibilityState === "hidden") {
-        observer.disconnect();
-      } else {
-        sections.forEach((section) => {
-          observer.observe(section);
-        });
+    for (const link of links) {
+      const isCurrent = link.hash === `#${currentId}`;
+      link.classList.toggle("text-blue-700", isCurrent);
+      link.classList.toggle("dark:text-blue-300", isCurrent);
+
+      if (isCurrent) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+
+      const icon = link.querySelector("svg path");
+      if (icon) {
+        icon.setAttribute(
+          "class",
+          isCurrent
+            ? "fill-current text-blue-700 dark:text-blue-300"
+            : "fill-current text-gray-600 dark:text-white",
+        );
       }
-    };
-  });
+    }
+  }
+
+  updateActiveSection();
+  window.addEventListener("scroll", updateActiveSection, { passive: true });
+  window.addEventListener("resize", updateActiveSection);
+  window.addEventListener("hashchange", updateActiveSection);
 </script>
