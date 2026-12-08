@@ -1,2 +1,16 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
+
+.image-frame {
+  padding: 2px;
+  border: 1px solid #ded7c9;
+  border-radius: 0.5rem;
+  background-color: #f7f3e9;
+  box-shadow: 0 1px 3px rgb(46 35 23 / 8%);
+}
+
+.dark .image-frame {
+  border-color: #45413a;
+  background-color: #2a2723;
+  box-shadow: none;
+}
