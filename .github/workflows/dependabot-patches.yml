@@ -1,63 +1,70 @@
 name: Dependabot patch updates
 
-# This privileged workflow only reads Dependabot metadata and GitHub checks.
-# It never checks out or executes code from a pull request.
 on:
-  pull_request_target:
-    branches: [main]
-    types: [opened, reopened, synchronize, ready_for_review]
+  workflow_run:
+    workflows: [Build, Dependency review]
+    types: [completed]
 
 permissions: {}
 
 concurrency:
-  group: dependabot-patches-${{ github.event.pull_request.number }}
+  group: dependabot-patches-${{ github.event.workflow_run.head_branch }}
   cancel-in-progress: false
 
 jobs:
   merge-patch:
     if: >-
       github.repository == 'juan4dev/juan4.dev' &&
-      github.event.pull_request.user.login == 'dependabot[bot]' &&
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      github.event.pull_request.draft == false
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.actor.login == 'dependabot[bot]' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      (startsWith(github.event.workflow_run.head_branch, 'dependabot/npm_and_yarn/npm-patches-') ||
+       startsWith(github.event.workflow_run.head_branch, 'dependabot/github_actions/actions-patches-'))
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 5
     permissions:
       contents: write
       pull-requests: write
       actions: write
+      checks: read
     steps:
-      - name: Read verified Dependabot metadata
-        id: metadata
-        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Wait for required checks and merge this exact patch
-        if: steps.metadata.outputs.update-type == 'version-update:semver-patch'
+      - name: Merge the verified patch and deploy
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ github.event.workflow_run.pull_requests[0].number }}
+          EXPECTED_HEAD: ${{ github.event.workflow_run.head_sha }}
+          EXPECTED_BRANCH: ${{ github.event.workflow_run.head_branch }}
         run: |
           set -euo pipefail
-          # Checks may take a few seconds to be registered after the PR opens.
-          for attempt in {1..30}; do
-            checks=$(gh pr checks "$PR_NUMBER" --required --json name 2>/dev/null || true)
-            if jq -e 'map(.name) | index("build") != null and index("dependency-review") != null' <<< "${checks:-[]}" >/dev/null; then
-              break
-            fi
-            sleep 10
-          done
-          jq -e 'map(.name) | index("build") != null and index("dependency-review") != null' <<< "${checks:-[]}" >/dev/null
-          gh pr checks "$PR_NUMBER" --required --watch --interval 10 --fail-fast
-          gh pr merge "$PR_NUMBER" --squash --match-head-commit "$EXPECTED_HEAD"
 
-      - name: Deploy the merged patch
-        if: steps.metadata.outputs.update-type == 'version-update:semver-patch'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: ${{ github.repository }}
-        # GITHUB_TOKEN merges do not reliably trigger a push workflow.
-        run: gh workflow run deploy.yml --ref main
+          [[ "$PR_NUMBER" =~ ^[0-9]+$ && "$EXPECTED_HEAD" =~ ^[0-9a-f]{40}$ ]] || exit 0
+          pr=$(gh api "repos/$GH_REPO/pulls/$PR_NUMBER")
+          if ! jq -e --arg head "$EXPECTED_HEAD" --arg branch "$EXPECTED_BRANCH" --arg repo "$GH_REPO" '
+            .state == "open" and (.draft | not) and .user.login == "dependabot[bot]" and
+            .base.ref == "main" and .head.repo.full_name == $repo and
+            .head.sha == $head and .head.ref == $branch and .commits == 1
+          ' <<< "$pr" >/dev/null; then
+            exit 0
+          fi
+
+          if jq -e '.mergeable_state == "behind"' <<< "$pr" >/dev/null; then
+            echo "Waiting for Dependabot to update the branch from main."
+            exit 0
+          fi
+
+          gh api "repos/$GH_REPO/commits/$EXPECTED_HEAD" --jq '
+            .author.login == "dependabot[bot]" and .commit.verification.verified
+          ' | grep -Fxq true
+
+          checks=$(gh pr checks "$PR_NUMBER" --required --json name,bucket) || exit 0
+          if ! jq -e '
+            any(.[]; .name == "build" and .bucket == "pass") and
+            any(.[]; .name == "dependency-review" and .bucket == "pass")
+          ' <<< "$checks" >/dev/null; then
+            exit 0
+          fi
+
+          gh pr merge "$PR_NUMBER" --squash --match-head-commit "$EXPECTED_HEAD"
+          gh workflow run deploy.yml --ref main
