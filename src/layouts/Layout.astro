@@ -29,28 +29,34 @@ const { description, title } = Astro.props;
     <meta property="og:type" content="website" />
   </head>
 
-  <body class="relative text-black dark:text-white">
-    <div
-      class="absolute top-0 bottom-0 z-[-2] min-h-screen w-full bg-gray-50 dark:bg-gray-950
-      bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(217,216,255,0.5),rgba(255,255,255,0.9))]
-      dark:bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]"
-    >
-    </div>
+  <body>
     <Header />
     <slot />
     <Footer />
     <style is:global>
       :root {
-        color-scheme: light dark;
+        color-scheme: light;
+        --paper: #fbfaf6;
+        --paper-glow: #eee8dc;
+        --paper-ink: #292521;
+      }
+
+      :root.dark {
+        color-scheme: dark;
+        --paper: #181715;
+        --paper-glow: #2b2722;
+        --paper-ink: #f2eee7;
       }
 
       html {
+        background-color: var(--paper);
         font-family: "Onest Variable", system-ui, sans-serif;
         scroll-behavior: smooth;
       }
 
       body {
-        color: rgba(17, 17, 17, 0.9);
+        background: radial-gradient(ellipse 78% 32rem at 50% 0%, var(--paper-glow), transparent), var(--paper);
+        color: var(--paper-ink);
         display: flex;
         flex-direction: column;
         min-height: 100vh;
@@ -62,13 +68,6 @@ const { description, title } = Astro.props;
           scroll-behavior: auto;
         }
       }
-
-      @media (prefers-color-scheme: dark) {
-        body {
-          color: rgba(255, 255, 255, 0.9);
-        }
-      }
-
 
     </style>
   </body>
