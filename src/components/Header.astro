@@ -57,32 +57,48 @@ const navItems = [
 
 <script>
   const links = document.querySelectorAll<HTMLAnchorElement>("header nav a");
-  const sections = document.querySelectorAll("main section[id]");
+  const sections = Array.from(document.querySelectorAll<HTMLElement>("main section[id]"));
+  let currentId = "";
 
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
+  function updateActiveSection() {
+    // Match the sections' anchor offset, with room for rounding.
+    let active = sections[0];
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= 88) active = section;
+    }
 
-      for (const link of links) {
-        const isCurrent = link.hash === `#${entry.target.id}`;
-        link.classList.toggle("text-blue-700", isCurrent);
-        link.classList.toggle("dark:text-blue-300", isCurrent);
+    const last = sections.at(-1);
+    const atBottom = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight;
+    if (last && atBottom && last.getBoundingClientRect().top < window.innerHeight &&
+        (window.location.hash === `#${last.id}` || (active && active.getBoundingClientRect().top < 72))) {
+      active = last;
+    }
 
-        if (isCurrent) link.setAttribute("aria-current", "location");
-        else link.removeAttribute("aria-current");
+    if (!active || active.id === currentId) return;
+    currentId = active.id;
 
-        const icon = link.querySelector("svg path");
-        if (icon) {
-          icon.setAttribute(
-            "class",
-            isCurrent
-              ? "fill-current text-blue-700 dark:text-blue-300"
-              : "fill-current text-gray-600 dark:text-white",
-          );
-        }
+    for (const link of links) {
+      const isCurrent = link.hash === `#${currentId}`;
+      link.classList.toggle("text-blue-700", isCurrent);
+      link.classList.toggle("dark:text-blue-300", isCurrent);
+
+      if (isCurrent) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+
+      const icon = link.querySelector("svg path");
+      if (icon) {
+        icon.setAttribute(
+          "class",
+          isCurrent
+            ? "fill-current text-blue-700 dark:text-blue-300"
+            : "fill-current text-gray-600 dark:text-white",
+        );
       }
     }
-  }, { threshold: 0.3 });
+  }
 
-  sections.forEach((section) => observer.observe(section));
+  updateActiveSection();
+  window.addEventListener("scroll", updateActiveSection, { passive: true });
+  window.addEventListener("resize", updateActiveSection);
+  window.addEventListener("hashchange", updateActiveSection);
 </script>
